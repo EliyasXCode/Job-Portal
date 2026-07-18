@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepJobs - All-in-One Job Portal & Prep Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <span class="logo-text">Prep<span class="accent-text">Jobs</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="jobs">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Job Portal</span>
+                </button>
+                <button class="nav-item" data-tab="prep">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Prep Hub</span>
+                </button>
+                <button class="nav-item" data-tab="dsa">
+                    <i class="fa-solid fa-code"></i>
+                    <span>DSA Sheet</span>
+                </button>
+                <button class="nav-item" data-tab="companies">
+                    <i class="fa-solid fa-building"></i>
+                    <span>Companies</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Candidate Profile</span>
+                    <span class="user-status"><i class="fa-solid fa-circle status-dot"></i> Job Hunting</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Quick search jobs, companies, DSA questions...">
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" id="resume-analyzer-trigger" title="Resume Matcher">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Resume Analyzer</span>
+                    </button>
+                    <button class="theme-toggle" id="theme-btn">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="points-badge">
+                        <i class="fa-solid fa-star"></i>
+                        <span id="user-points">250</span> XP
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views / Pages -->
+            <div class="view-wrapper">
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="dashboard-tab" class="tab-view active">
+                    <div class="view-header">
+                        <h1>Welcome Back! Let's get hired.</h1>
+                        <p>Track your job applications, preparation progress, and next steps.</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Left Main Column -->
+                        <div class="dash-main">
+                            <!-- Progress Stats Grid -->
+                            <div class="stats-row">
+                                <div class="stat-card glass-card">
+                                    <div class="stat-icon-wrap bg-cyan">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="applied-count">0</h3>
+                                        <p>Jobs Applied</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card glass-card">
+                                    <div class="stat-icon-wrap bg-violet">
+                                        <i class="fa-solid fa-square-check"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="dsa-solved-count">0/50</h3>
+                                        <p>DSA Questions</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card glass-card">
+                                    <div class="stat-icon-wrap bg-pink">
+                                        <i class="fa-solid fa-medal"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="quiz-avg-score">0%</h3>
+                                        <p>Avg Quiz Score</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DSA Track & Quick Prep Card -->
+                            <div class="dashboard-panel glass-card">
+                                <div class="panel-header">
+                                    <h2>Your DSA Journey</h2>
+                                    <button class="text-link-btn" onclick="switchTab('dsa')">View Sheet <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                                <div class="progress-container-large">
+                                    <div class="progress-bar-labels">
+                                        <span>Overall Completion</span>
+                                        <span id="dsa-progress-pct">0%</span>
+                                    </div>
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill" id="dsa-progress-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="dsa-recommended-list" id="dashboard-dsa-recs">
+                                    <!-- Recommended questions will be generated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Recent Job Openings -->
+                            <div class="dashboard-panel glass-card">
+                                <div class="panel-header">
+                                    <h2>Top Jobs for You</h2>
+                                    <button class="text-link-btn" onclick="switchTab('jobs')">Explore All <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                                <div class="job-list-compact" id="dashboard-job-list">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sidebar Column -->
+                        <div class="dash-side">
+                            <!-- Profile Completion Card -->
+                            <div class="dashboard-panel glass-card profile-accent-card">
+                                <h3>Preparation Checklist</h3>
+                                <ul class="checklist-interactive">
+                                    <li><i class="fa-regular fa-square"></i> Upload Resume</li>
+                                    <li><i class="fa-regular fa-square"></i> Complete 1st Aptitude Practice</li>
+                                    <li><i class="fa-regular fa-square"></i> Solve an Array DSA Problem</li>
+                                    <li><i class="fa-regular fa-square"></i> Practice HR Roleplay Quiz</li>
+                                </ul>
+                            </div>
+
+                            <!-- Mock Interview Preparation / Companies Hiring -->
+                            <div class="dashboard-panel glass-card">
+                                <h3>Company Guides</h3>
+                                <div class="company-quick-links" id="dash-company-links">
+                                    <!-- Filled in JS -->
+                                </div>
+                            </div>
+
+                            <!-- Saved/Bookmarked Jobs -->
+                            <div class="dashboard-panel glass-card">
+                                <h3>Bookmarked Jobs</h3>
+                                <div class="saved-jobs-list" id="dashboard-bookmarks">
+                                    <p class="empty-state">No bookmarked jobs yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. JOB PORTAL VIEW -->
+                <section id="jobs-tab" class="tab-view">
+                    <div class="view-header">
+                        <h1>Job Portal</h1>
+                        <p>Explore opportunities matching your skills and experience. Run a match score check using our Resume Analyzer.</p>
+                    </div>
+
+                    <!-- Job Portal Layout -->
+                    <div class="job-portal-layout">
+                        <!-- Filters Sidebar -->
+                        <div class="job-filters glass-card">
+                            <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+                            <div class="filter-group">
+                                <label for="job-search-input">Search Title/Company</label>
+                                <input type="text" id="job-search-input" placeholder="e.g. Software Engineer">
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-department">Department</label>
+                                <select id="filter-department">
+                                    <option value="all">All Departments</option>
+                                    <option value="Frontend">Frontend Development</option>
+                                    <option value="Backend">Backend Development</option>
+                                    <option value="Fullstack">Fullstack Development</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="DevOps">DevOps & Cloud</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-experience">Experience Level</label>
+                                <select id="filter-experience">
+                                    <option value="all">All Experience</option>
+                                    <option value="Entry">Entry Level (0-2 yrs)</option>
+                                    <option value="Mid">Associate/Mid (2-5 yrs)</option>
+                                    <option value="Senior">Senior Level (5+ yrs)</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-type">Job Type</label>
+                                <div class="checkbox-options">
+                                    <label><input type="checkbox" class="job-type-filter" value="Full-time" checked> Full-time</label>
+                                    <label><input type="checkbox" class="job-type-filter" value="Internship" checked> Internship</label>
+                                    <label><input type="checkbox" class="job-type-filter" value="Remote"> Remote Only</label>
+                                </div>
+                            </div>
+                            <button class="primary-btn w-full" id="reset-filters-btn">Clear All Filters</button>
+                        </div>
+
+                        <!-- Job Listings -->
+                        <div class="job-listings-panel">
+                            <div class="listings-header">
+                                <span class="results-count"><strong id="job-results-count">0</strong> Jobs Found</span>
+                                <div class="sort-widget">
+                                    <span>Sort By: </span>
+                                    <select id="sort-jobs">
+                                        <option value="latest">Latest Openings</option>
+                                        <option value="salary">Highest Salary</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="job-cards-container" id="job-cards-list">
+                                <!-- Dynamic Job Cards -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PREPARATION HUB VIEW -->
+                <section id="prep-tab" class="tab-view">
+                    <div class="view-header">
+                        <h1>Preparation Hub</h1>
+                        <p>Master aptitude, key computer science core topics, and HR interview strategies.</p>
+                    </div>
+
+                    <!-- Inner Prep Navigation -->
+                    <div class="sub-tabs-container">
+                        <button class="sub-tab active" data-subtab="aptitude">
+                            <i class="fa-solid fa-calculator"></i> Aptitude Practice
+                        </button>
+                        <button class="sub-tab" data-subtab="technical">
+                            <i class="fa-solid fa-network-wired"></i> Core CS Subjects
+                        </button>
+                        <button class="sub-tab" data-subtab="hr">
+                            <i class="fa-solid fa-comments"></i> HR Interview Simulator
+                        </button>
+                    </div>
+
+                    <div class="sub-view-wrapper">
+                        <!-- Subview: Aptitude -->
+                        <div id="aptitude-subview" class="sub-view active">
+                            <div class="prep-split-layout">
+                                <!-- Left list of modules -->
+                                <div class="prep-sidebar glass-card">
+                                    <h3>Aptitude Modules</h3>
+                                    <div class="module-group">
+                                        <h4>Quantitative Aptitude</h4>
+                                        <button class="module-link active" data-module="quant-pct">Percentages & Ratios</button>
+                                        <button class="module-link" data-module="quant-time">Time, Speed & Work</button>
+                                        <button class="module-link" data-module="quant-prob">Probability & Permutations</button>
+                                    </div>
+                                    <div class="module-group">
+                                        <h4>Logical Reasoning</h4>
+                                        <button class="module-link" data-module="logic-series">Number & Letter Series</button>
+                                        <button class="module-link" data-module="logic-coding">Coding-Decoding</button>
+                                        <button class="module-link" data-module="logic-relation">Blood Relations</button>
+                                    </div>
+                                    <div class="module-group">
+                                        <h4>Verbal Ability</h4>
+                                        <button class="module-link" data-module="verbal-grammar">Grammar & Sentence Correction</button>
+                                        <button class="module-link" data-module="verbal-comp">Reading Comprehension</button>
+                                    </div>
+                                </div>
+
+                                <!-- Right panel for Notes / Quiz -->
+                                <div class="prep-content glass-card" id="aptitude-main-content">
+                                    <div class="module-notes-panel" id="aptitude-notes-view">
+                                        <!-- Notes loaded from JS -->
+                                    </div>
+                                    <hr class="panel-divider">
+                                    <div class="quiz-panel" id="aptitude-quiz-view">
+                                        <!-- Interactive Quiz Interface -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subview: Technical Subjects -->
+                        <div id="technical-subview" class="sub-view">
+                            <div class="tech-subjects-grid">
+                                <div class="subject-card glass-card" data-subject="dbms">
+                                    <div class="subject-icon bg-cyan"><i class="fa-solid fa-database"></i></div>
+                                    <h3>Database Management (DBMS)</h3>
+                                    <p>SQL joins, normalization, transactions, ACID properties, indexing.</p>
+                                    <button class="secondary-btn w-full">Learn & Test</button>
+                                </div>
+                                <div class="subject-card glass-card" data-subject="os">
+                                    <div class="subject-icon bg-violet"><i class="fa-solid fa-microchip"></i></div>
+                                    <h3>Operating Systems (OS)</h3>
+                                    <p>Process states, CPU scheduling, deadlocks, paging, virtual memory.</p>
+                                    <button class="secondary-btn w-full">Learn & Test</button>
+                                </div>
+                                <div class="subject-card glass-card" data-subject="cn">
+                                    <div class="subject-icon bg-pink"><i class="fa-solid fa-server"></i></div>
+                                    <h3>Computer Networks (CN)</h3>
+                                    <p>TCP/IP model layers, HTTP/DNS protocol, IP addressing, routing protocol.</p>
+                                    <button class="secondary-btn w-full">Learn & Test</button>
+                                </div>
+                                <div class="subject-card glass-card" data-subject="sd">
+                                    <div class="subject-icon bg-amber"><i class="fa-solid fa-sitemap"></i></div>
+                                    <h3>System Design Intro</h3>
+                                    <p>Scalability, load balancing, caching, CDNs, databases sharding.</p>
+                                    <button class="secondary-btn w-full">Learn & Test</button>
+                                </div>
+                            </div>
+
+                            <!-- Subject Detail Display -->
+                            <div class="subject-details-display glass-card hidden" id="subject-detail-panel">
+                                <button class="back-to-grid-btn"><i class="fa-solid fa-arrow-left"></i> Back to CS Core Modules</button>
+                                <div class="subject-details-content" id="subject-detail-content">
+                                    <!-- Filled in JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subview: HR Interview Simulator -->
+                        <div id="hr-subview" class="sub-view">
+                            <div class="hr-intro-layout glass-card" id="hr-intro-screen">
+                                <div class="hr-avatar-large">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <h2>AI-Powered HR Interview Simulator</h2>
+                                <p>Welcome! Practice answering behavioral and situational questions asked in interviews at top firms. You'll receive real-time feedback on your answers based on communication, teamwork, leadership, and problem-solving metrics.</p>
+                                <div class="hr-options">
+                                    <label for="hr-interview-mode">Select Company Style:</label>
+                                    <select id="hr-interview-mode">
+                                        <option value="general">General Behavioral HR</option>
+                                        <option value="tech-giant">FAANG Core Values (Google/Amazon style)</option>
+                                        <option value="consulting">Consulting / Client-Facing</option>
+                                    </select>
+                                </div>
+                                <button class="primary-btn text-lg py-3 px-8 mt-4" id="start-hr-btn">Start Mock Interview</button>
+                            </div>
+
+                            <!-- HR Chat Screen -->
+                            <div class="hr-chat-layout glass-card hidden" id="hr-chat-screen">
+                                <div class="chat-header">
+                                    <div class="interviewer-avatar">
+                                        <i class="fa-solid fa-user-ninja"></i>
+                                    </div>
+                                    <div class="interviewer-info">
+                                        <h3>Sarah (HR Specialist)</h3>
+                                        <span id="interview-progress-pill">Question 1 of 5</span>
+                                    </div>
+                                    <button class="danger-btn text-sm" id="quit-hr-btn">End Interview</button>
+                                </div>
+                                <div class="chat-messages" id="hr-chat-messages">
+                                    <!-- Dynamic chat messages go here -->
+                                </div>
+                                <div class="chat-input-panel" id="hr-chat-input-area">
+                                    <!-- Option buttons or custom text area will render here -->
+                                </div>
+                            </div>
+
+                            <!-- HR Report Card -->
+                            <div class="hr-report-layout glass-card hidden" id="hr-report-screen">
+                                <h2>Interview Summary Report</h2>
+                                <p>Thank you for completing the interview. Here is an analysis of your behavioral responses.</p>
+                                <div class="score-breakdown-row">
+                                    <div class="score-circle-large">
+                                        <span id="hr-final-score">80%</span>
+                                        <small>Overall Score</small>
+                                    </div>
+                                    <div class="dimension-scores">
+                                        <div class="dim-row">
+                                            <span>Communication</span>
+                                            <div class="dim-bar"><div class="dim-fill" id="dim-comm" style="width: 80%"></div></div>
+                                        </div>
+                                        <div class="dim-row">
+                                            <span>Problem Solving</span>
+                                            <div class="dim-bar"><div class="dim-fill" id="dim-prob" style="width: 85%"></div></div>
+                                        </div>
+                                        <div class="dim-row">
+                                            <span>Leadership/Teamwork</span>
+                                            <div class="dim-bar"><div class="dim-fill" id="dim-lead" style="width: 75%"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hr-detailed-feedback" id="hr-feedback-list">
+                                    <!-- Loaded via JS -->
+                                </div>
+                                <button class="primary-btn mt-6" id="restart-hr-btn">Start Another Practice</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. DSA SHEET VIEW -->
+                <section id="dsa-tab" class="tab-view">
+                    <div class="view-header">
+                        <h1>Dedicated DSA Prep Sheet</h1>
+                        <p>Track your topic-wise DSA problems and write code in the monospaced editor with a simulated compiler.</p>
+                    </div>
+
+                    <div class="dsa-sheet-layout">
+                        <!-- Left Panel: Problem List -->
+                        <div class="dsa-checklist-panel glass-card">
+                            <div class="checklist-header">
+                                <div class="search-sort-row">
+                                    <input type="text" id="dsa-problem-search" placeholder="Search problems...">
+                                    <select id="dsa-topic-filter">
+                                        <option value="all">All Topics</option>
+                                        <option value="Arrays">Arrays</option>
+                                        <option value="Strings">Strings</option>
+                                        <option value="Linked Lists">Linked Lists</option>
+                                        <option value="Trees">Trees & BST</option>
+                                        <option value="Graphs">Graphs</option>
+                                        <option value="Dynamic Programming">Dynamic Programming (DP)</option>
+                                    </select>
+                                </div>
+                                <div class="tracker-progress">
+                                    <div class="progress-details">
+                                        <span>Topics Solved: <span id="solved-fraction">0/50</span></span>
+                                        <span id="dsa-sheet-pct">0%</span>
+                                    </div>
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill" id="dsa-sheet-progress-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dsa-problems-list" id="dsa-problems-container">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Workspace (Editor, Output & Notes) -->
+                        <div class="dsa-workspace-panel glass-card" id="dsa-workspace">
+                            <div class="workspace-empty-state" id="workspace-placeholder">
+                                <i class="fa-solid fa-code-terminal"></i>
+                                <h3>Select a Problem to Begin</h3>
+                                <p>Click on any problem in the list to open the workspace. You can read details, write code in multiple languages, test your solution, and write notes.</p>
+                            </div>
+                            <div class="workspace-content hidden" id="workspace-main">
+                                <div class="workspace-header">
+                                    <h3 id="current-problem-title">Problem Name</h3>
+                                    <div class="difficulty-tag" id="current-problem-difficulty">Medium</div>
+                                </div>
+                                <div class="problem-details-box">
+                                    <p id="current-problem-description">Detailed description here...</p>
+                                    <div class="example-box">
+                                        <strong>Input:</strong> <span id="current-problem-input">...</span><br>
+                                        <strong>Output:</strong> <span id="current-problem-output">...</span>
+                                    </div>
+                                    <div class="resources-row">
+                                        <a href="#" target="_blank" id="leet-link" class="resource-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> LeetCode</a>
+                                        <a href="#" target="_blank" id="gfg-link" class="resource-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> GeeksforGeeks</a>
+                                    </div>
+                                </div>
+
+                                <!-- Tab Headers: Editor / Notes -->
+                                <div class="workspace-tabs">
+                                    <button class="w-tab active" data-wtab="editor"><i class="fa-solid fa-laptop-code"></i> Code Editor</button>
+                                    <button class="w-tab" data-wtab="notes"><i class="fa-solid fa-note-sticky"></i> Problem Notes</button>
+                                </div>
+
+                                <!-- Tab view: Editor -->
+                                <div id="wtab-editor" class="workspace-tab-content active">
+                                    <div class="editor-header">
+                                        <div class="lang-selector">
+                                            <label for="editor-lang">Language: </label>
+                                            <select id="editor-lang">
+                                                <option value="javascript">JavaScript</option>
+                                                <option value="cpp">C++</option>
+                                                <option value="java">Java</option>
+                                                <option value="python">Python</option>
+                                            </select>
+                                        </div>
+                                        <button class="secondary-btn text-xs py-1 px-3" id="reset-code-btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                                    </div>
+                                    <div class="code-editor-container">
+                                        <div class="line-numbers" id="editor-lines">
+                                            <!-- Line numbers generated dynamically -->
+                                        </div>
+                                        <textarea id="code-textarea" spellcheck="false" placeholder="Write code here..."></textarea>
+                                    </div>
+                                    <div class="editor-actions">
+                                        <button class="secondary-btn" id="run-code-btn"><i class="fa-solid fa-play"></i> Run Code</button>
+                                        <button class="primary-btn" id="submit-code-btn"><i class="fa-solid fa-check"></i> Submit Solution</button>
+                                    </div>
+
+                                    <!-- Runner Panel Output -->
+                                    <div class="runner-panel hidden" id="compiler-output-box">
+                                        <div class="runner-header">
+                                            <span>Compiler Output</span>
+                                            <button class="close-runner-btn" id="hide-runner-btn"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                        <div class="runner-body" id="compiler-status-content">
+                                            <!-- Output results -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tab view: Notes -->
+                                <div id="wtab-notes" class="workspace-tab-content">
+                                    <div class="notes-container">
+                                        <label for="problem-notes-text">Save notes, formulas, or approach explanations for this question:</label>
+                                        <textarea id="problem-notes-text" placeholder="Type your notes here... They will be automatically saved!"></textarea>
+                                        <div class="notes-status-indicator" id="notes-save-indicator">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i> Saved in Local Storage
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. COMPANIES VIEW -->
+                <section id="companies-tab" class="tab-view">
+                    <div class="view-header">
+                        <h1>Companies Hiring Process</h1>
+                        <p>Understand eligibility, recruitment patterns, syllabus and past interview experiences.</p>
+                    </div>
+
+                    <div class="companies-layout">
+                        <!-- Company Cards Grid -->
+                        <div class="companies-grid" id="companies-grid-container">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Company Profile View -->
+                        <div class="company-profile-panel glass-card hidden" id="company-profile-view">
+                            <button class="back-to-companies-btn"><i class="fa-solid fa-arrow-left"></i> Back to Companies</button>
+                            <div class="profile-header-banner" id="company-banner">
+                                <div class="company-logo-large" id="comp-profile-logo">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <div class="company-title-info">
+                                    <h2 id="comp-profile-name">Company Name</h2>
+                                    <span class="badge" id="comp-profile-industry">Tech Giant</span>
+                                </div>
+                            </div>
+
+                            <div class="company-tabs">
+                                <button class="c-tab active" data-ctab="pattern">Exam Pattern & Syllabus</button>
+                                <button class="c-tab" data-ctab="eligibility">Eligibility Criteria</button>
+                                <button class="c-tab" data-ctab="experiences">Interview Experiences</button>
+                            </div>
+
+                            <div class="company-tab-contents">
+                                <!-- Tab content: Pattern -->
+                                <div id="ctab-pattern" class="company-tab-content active">
+                                    <!-- Custom recruitment workflow and breakdown -->
+                                </div>
+                                <!-- Tab content: Eligibility -->
+                                <div id="ctab-eligibility" class="company-tab-content">
+                                    <!-- Criteria specifications -->
+                                </div>
+                                <!-- Tab content: Experiences -->
+                                <div id="ctab-experiences" class="company-tab-content">
+                                    <!-- Searchable and expandable logs of candidates -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- GLOBAL MODALS -->
+    
+    <!-- 1. RESUME ANALYZER MODAL -->
+    <div class="modal-overlay hidden" id="resume-analyzer-modal">
+        <div class="modal-box glass-card modal-lg">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-file-invoice"></i> Resume ATS Match Analyzer</h2>
+                <button class="close-modal-btn" id="close-resume-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Analyze how well your resume matches a target job description. Paste your resume and the job description below to generate a compatibility report.</p>
+                <div class="analyzer-grid">
+                    <div class="input-area">
+                        <label for="analyzer-resume">Paste Resume Text</label>
+                        <textarea id="analyzer-resume" placeholder="e.g. John Doe, Software Engineer. Skills: React, Node, Python, SQL, Git..."></textarea>
+                    </div>
+                    <div class="input-area">
+                        <label for="analyzer-job-desc">Paste Job Description</label>
+                        <textarea id="analyzer-job-desc" placeholder="e.g. Seeking a Frontend Developer experienced in React, JavaScript, state management, and CSS. Knowledge of Node.js is a plus..."></textarea>
+                    </div>
+                </div>
+                <div class="analyzer-options mt-4">
+                    <button class="primary-btn w-full py-3" id="run-analyzer-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Calculate ATS Match Score</button>
+                </div>
+                <div class="analyzer-result hidden" id="analyzer-result-box">
+                    <div class="result-score-row">
+                        <div class="score-ring">
+                            <span id="ats-score-value">75%</span>
+                            <small>ATS Score</small>
+                        </div>
+                        <div class="score-verdict">
+                            <h3 id="ats-verdict-title">Strong Match</h3>
+                            <p id="ats-verdict-desc">Your resume has high keyword alignment with the job requirements. See feedback below to optimize it further.</p>
+                        </div>
+                    </div>
+                    <div class="suggestions-box mt-4">
+                        <h4>Keyword Gap Analysis</h4>
+                        <div class="keyword-tags">
+                            <span class="tag tag-matched">React</span>
+                            <span class="tag tag-matched">SQL</span>
+                            <span class="tag tag-missing">CSS Animations</span>
+                            <span class="tag tag-missing">TypeScript</span>
+                        </div>
+                        <h4 class="mt-4">Resume Improvement Tips</h4>
+                        <ul class="tips-list" id="ats-tips-list">
+                            <li>Add instances of <strong>TypeScript</strong> to your skills list.</li>
+                            <li>Include measurable metrics for your project achievements.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. JOB APPLICATION MODAL -->
+    <div class="modal-overlay hidden" id="job-apply-modal">
+        <div class="modal-box glass-card">
+            <div class="modal-header">
+                <h2>Apply for <span id="apply-job-title">Job Title</span></h2>
+                <button class="close-modal-btn" id="close-apply-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="job-apply-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="apply-name">Full Name</label>
+                            <input type="text" id="apply-name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="apply-email">Email Address</label>
+                            <input type="email" id="apply-email" required placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="apply-resume-text">Resume Overview (Plain Text)</label>
+                        <textarea id="apply-resume-text" rows="5" required placeholder="Paste a summary of your skills and work experience..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="apply-cover">Cover Letter (Optional)</label>
+                        <textarea id="apply-cover" rows="4" placeholder="Briefly describe why you are a good fit for this role..."></textarea>
+                        <button type="button" class="text-link-btn text-xs mt-1" id="generate-cover-btn"><i class="fa-solid fa-robot"></i> Auto-Generate Cover Letter</button>
+                    </div>
+                    <div class="form-actions mt-6">
+                        <button type="button" class="secondary-btn" id="cancel-apply-btn">Cancel</button>
+                        <button type="submit" class="primary-btn">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript Modules -->
+    <script src="app.js"></script>
+    <script src="jobPortal.js"></script>
+    <script src="prepSection.js"></script>
+    <script src="dsaSheet.js"></script>
+    <script src="companyPrep.js"></script>
+</body>
+</html>
